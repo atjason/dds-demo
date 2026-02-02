@@ -1,0 +1,22 @@
+module dds_demo {
+    struct RobotGoal {
+        double target_x;
+        double target_y;
+        double target_theta;
+    };
+
+    struct RobotFeedback {
+        double current_x;
+        double current_y;
+        double current_theta;
+        double progress_percent;
+    };
+
+    struct RobotResult {
+        boolean success;
+        double final_x;
+        double final_y;
+        double final_theta;
+        string message;
+    };
+};

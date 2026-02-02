@@ -1,0 +1,7 @@
+module dds_demo {
+    struct HelloWorld {
+        unsigned long id;
+        string message;
+        long long timestamp;
+    };
+};
