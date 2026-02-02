@@ -1,6 +1,6 @@
 # DDS 示例应用
 
-这是一个使用 Fast DDS 的跨平台示例应用，演示了 DDS 的典型用法，包括 Topic（发布/订阅）、Service（请求/响应）和 Action（异步操作）。
+这是一个使用 Fast DDS 的示例应用（仅支持 Ubuntu），演示了 DDS 的典型用法，包括 Topic（发布/订阅）、Service（请求/响应）和 Action（异步操作）。
 
 ## 项目结构
 
@@ -27,20 +27,7 @@ dds-demo/
 
 ## 依赖项
 
-### macOS
-
-```bash
-# 使用 Homebrew 安装 Fast DDS
-brew install fastdds
-
-# 或者从源码编译
-git clone https://github.com/eProsima/Fast-DDS.git
-cd Fast-DDS
-mkdir build && cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local
-make -j$(sysctl -n hw.ncpu)
-sudo make install
-```
+> **注意**: 本项目仅在 Ubuntu 上开发与测试，不保证其他系统可用。
 
 ### Ubuntu
 
@@ -76,9 +63,7 @@ cmake ..
 ### 3. 编译
 
 ```bash
-make -j$(nproc)  # Linux
-# 或
-make -j$(sysctl -n hw.ncpu)  # macOS
+make -j$(nproc)
 ```
 
 编译完成后，可执行文件位于 `build/` 目录：
@@ -208,7 +193,6 @@ python3 subscriber/action_client.py
 ### 问题：找不到 fastddsgen
 
 **解决方案：**
-- macOS: `brew install fastdds` 或确保 fastddsgen 在 PATH 中
 - Ubuntu: `sudo apt-get install fastddsgen`
 
 ### 问题：Python 导入错误
